@@ -1,0 +1,91 @@
+{
+  "start": {
+    "message": "¡Hola! 👋 Soy el bot experto de C001. ¿En qué te puedo ayudar hoy?",
+    "image": "https://empresa.com/img/bot.png",
+    "options": [
+      { "text": "Info servicios", "value": "info", "type": "button" },
+      { "text": "Soporte técnico", "value": "soporte", "type": "button" }
+    ],
+    "fallback": "Opción inválida. Usa los botones para continuar."
+  },
+
+  "info": {
+    "message": "Ofrecemos cursos, asesorías y soporte. ¿Quieres saber más?",
+    "options": [
+      { "text": "Más info", "value": "mas_info", "type": "button" },
+      { "text": "No, gracias", "value": "end", "type": "button" }
+    ],
+    "fallback": "Por favor, usa los botones para responder."
+  },
+
+  "mas_info": {
+    "message": "Nuestros cursos cubren programación, IA y automatización. Más detalles aquí.",
+    "image": "https://empresa.com/img/cursos.jpg",
+    "link": { "text": "Ver catálogo de cursos", "url": "https://empresa.com/cursos" },
+    "next": "end"
+  },
+
+  "soporte": {
+    "message": "¿Con qué necesitas ayuda?",
+    "options": [
+      { "text": "Problema con la app", "value": "soporte_app", "type": "button" },
+      { "text": "Problema de pago", "value": "soporte_pago", "type": "button" },
+      { "text": "Otro problema", "value": "soporte_otro", "type": "button" }
+    ],
+    "fallback": "Selecciona uno de los botones para continuar."
+  },
+
+  "soporte_app": {
+    "message": "Para problemas con la app, prueba reinstalar. ¿Sigue el problema?",
+    "options": [
+      { "text": "Sí, aún falla", "value": "agente_app", "type": "button" },
+      { "text": "No, ya funciona", "value": "end", "type": "button" }
+    ],
+    "image": "https://empresa.com/img/app_troubleshoot.png",
+    "fallback": "Usa los botones para ayudarme a entender mejor tu problema."
+  },
+
+  "agente_app": {
+    "message": "Un agente especializado se comunicará contigo en breve. ¿Prefieres chat o llamada?",
+    "options": [
+      { "text": "Chat", "value": "chat_humano", "type": "button" },
+      { "text": "Llamada", "value": "llamada_humano", "type": "button" }
+    ],
+    "fallback": "Por favor, elige una opción."
+  },
+
+  "soporte_pago": {
+    "message": "Para problemas de pago, revisa tu tarjeta. ¿Deseas hablar con un agente?",
+    "options": [
+      { "text": "Sí, contactar agente", "value": "agente_pago", "type": "button" },
+      { "text": "No, ya resolví", "value": "end", "type": "button" }
+    ],
+    "image": "https://empresa.com/img/pago.png",
+    "fallback": "Selecciona una opción."
+  },
+
+  "agente_pago": {
+    "message": "Nuestro equipo de pagos te contactará pronto por el canal elegido."
+  },
+
+  "soporte_otro": {
+    "message": "Describe brevemente el problema y un agente te atenderá.",
+    "input": { "type": "text", "placeholder": "Escribe aquí..." },
+    "next": "end"
+  },
+
+  "end": {
+    "message": "¡Gracias por usar nuestro chat! 👍 ¿Quieres volver al menú principal?",
+    "options": [
+      { "text": "Sí", "value": "start", "type": "button" }
+    ]
+  },
+
+  "chat_humano": {
+    "message": "En breve te responderá un agente por chat."
+  },
+
+  "llamada_humano": {
+    "message": "Recibirás una llamada del equipo de soporte."
+  }
+}

@@ -1,0 +1,249 @@
+```
+╔════════════════════════════════════════════════════════════════════════════════════════════╗
+║                     🤖 SISTEMA DE TRIGGERS Y FLUJOS AUTOMATIZADOS                         ║
+║                              (ManyChat en Node.js)                                        ║
+╚════════════════════════════════════════════════════════════════════════════════════════════╝
+
+┌─────────────────────────────────────────────────────────────────────────────────────────────┐
+│ FLUJO DE FUNCIONAMIENTO                                                                     │
+└─────────────────────────────────────────────────────────────────────────────────────────────┘
+
+        ┏━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+        ┃   WhatsApp User Message   ┃
+        ┃        "Hola"             ┃
+        ┗━━━━━━━┳━━━━━━━━━━━━━━━━━━┛
+                │
+                ▼
+        ┏━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+        ┃     Webhook (POST)         ┃
+        ┃   /webhook/                ┃
+        ┗━━━━━━━┳━━━━━━━━━━━━━━━━━━┛
+                │
+                ▼
+        ┏━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+        ┃  messageController.js      ┃
+        ┃  handleMessage()           ┃
+        ┗━━━━━━━┳━━━━━━━━━━━━━━━━━━┛
+                │
+                ▼
+        ┏━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+        ┃   flowEngine.js            ┃
+        ┃   processFlow()            ┃
+        ┗━━━━━━━┳━━━━━━━━━━━━━━━━━━┛
+                │
+                ▼
+        ┏━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+        ┃  triggerDetector.js        ┃
+        ┃  detectTrigger()           ┃
+        ┗━━━━━━━┳━━━━━━━━━━━━━━━━━━┛
+                │
+                ├─────────────────────────┐
+                │                         │
+        ¿Trigger found?                  ▼
+           │                      ┏━━━━━━━━━━━━━━━━┓
+           ├─ YES                 ┃  Load Handler  ┃
+           │                      ┗━━━━━━━┳━━━━━━━┛
+           │                              │
+           │                              ▼
+           │  ┌───────────────────────────────────────┐
+           │  │  flowHandlers = {                     │
+           │  │    welcomeFlow,                       │
+           │  │    appointmentFlow,                   │
+           │  │    pricingFlow,                       │
+           │  │    supportFlow,                       │
+           │  │    infoFlow,                          │
+           │  │    goodbyeFlow                        │
+           │  │  }                                    │
+           │  └───────────────────────────────────────┘
+           │                      │
+           │                      ▼
+           │            ┏━━━━━━━━━━━━━━━━┓
+           │            ┃  Execute Flow  ┃
+           │            ┃  welcomeFlow() ┃
+           │            ┗━━━━━━━┳━━━━━━━┛
+           │                    │
+           └─────────┬──────────┘
+                     │
+                     ▼
+            ┏━━━━━━━━━━━━━━━━━━━┓
+            ┃  Return Response  ┃
+            ┃  message: "..."   ┃
+            ┃  type: "buttons"  ┃
+            ┃  options: [...]   ┃
+            ┗━━━━━━━┳━━━━━━━━━━┛
+                    │
+                    ▼
+            ┏━━━━━━━━━━━━━━━━━━━┓
+            ┃  Format for Meta  ┃
+            ┃  WhatsApp API     ┃
+            ┗━━━━━━━┳━━━━━━━━━━┛
+                    │
+                    ▼
+            ┏━━━━━━━━━━━━━━━━━━━┓
+            ┃  Send to Meta     ┃
+            ┃  WhatsApp User    ┃
+            ┗━━━━━━━━━━━━━━━━━━┛
+
+
+┌─────────────────────────────────────────────────────────────────────────────────────────────┐
+│ ESTRUCTURA DE CARPETAS                                                                      │
+└─────────────────────────────────────────────────────────────────────────────────────────────┘
+
+backend/
+├── 📁 flows/
+│   ├── 📁 triggers/
+│   │   └── 📄 triggers.config.js          (Configuración de triggers)
+│   │
+│   ├── 📄 flowEngine.js                   (Motor principal)
+│   ├── 📄 welcomeFlow.js                  (Flujo: Bienvenida)
+│   ├── 📄 appointmentFlow.js              (Flujo: Agendar cita)
+│   ├── 📄 pricingFlow.js                  (Flujo: Precios)
+│   ├── 📄 supportFlow.js                  (Flujo: Soporte)
+│   ├── 📄 infoFlow.js                     (Flujo: Información)
+│   ├── 📄 goodbyeFlow.js                  (Flujo: Despedida)
+│   ├── 📄 EXAMPLES_ADVANCED_FLOWS.js      (Ejemplos avanzados)
+│   └── 📁 company/
+│       └── 📄 {companyId}.json            (Flujos en JSON - legacy)
+│
+├── 📁 services/
+│   └── 📄 triggerDetector.js              (Detector de palabras clave)
+│
+├── 📁 controllers/
+│   └── 📄 messageController.js            (Integración con webhook)
+│
+├── 📄 TEST_TRIGGERS.js                    (Pruebas unitarias)
+└── 📄 server.js                           (Servidor Express)
+
+
+┌─────────────────────────────────────────────────────────────────────────────────────────────┐
+│ TRIGGERS DISPONIBLES                                                                        │
+└─────────────────────────────────────────────────────────────────────────────────────────────┘
+
+✨ TRIGGER: Welcome (Bienvenida)
+   └─ Keywords: ["hola", "hi", "buenos días", "buenas noches", "hey"]
+   └─ Respuesta: Mensaje de bienvenida con opciones de menú
+
+📅 TRIGGER: Appointment (Agendar Cita)
+   └─ Keywords: ["cita", "agendar", "reservar", "quiero una cita"]
+   └─ Respuesta: Mostrar fechas disponibles
+
+💰 TRIGGER: Pricing (Información de Precios)
+   └─ Keywords: ["precio", "precios", "cuánto cuesta", "valor", "costo"]
+   └─ Respuesta: Planes y precios disponibles
+
+🆘 TRIGGER: Support (Soporte)
+   └─ Keywords: ["ayuda", "problema", "error", "soporte", "help"]
+   └─ Respuesta: Categorías de soporte
+
+ℹ️ TRIGGER: Info (Información)
+   └─ Keywords: ["info", "información", "acerca de", "quién eres"]
+   └─ Respuesta: Datos sobre el servicio
+
+👋 TRIGGER: Goodbye (Despedida)
+   └─ Keywords: ["gracias", "adiós", "bye", "chao", "hasta luego"]
+   └─ Respuesta: Mensaje de despedida
+
+
+┌─────────────────────────────────────────────────────────────────────────────────────────────┐
+│ EJEMPLOS DE MENSAJES                                                                        │
+└─────────────────────────────────────────────────────────────────────────────────────────────┘
+
+Usuario: "Hola"
+Bot: "¡Hola! 👋 Bienvenido. ¿En qué puedo ayudarte?"
+     [Botones: 📅 Cita | 💰 Precios | ℹ️ Info | 🆘 Soporte]
+
+Usuario: "Quiero agendar una cita"
+Bot: "📅 ¿Cuál fecha prefieres?"
+     [Botones: 2024-12-20 | 2024-12-21 | 2024-12-22]
+
+Usuario: "¿Cuál es el precio?"
+Bot: "💰 Plan Básico: $99/mes"
+     "Plan Pro: $199/mes"
+     "Plan Premium: $499/mes"
+     [Botones: Más info Plan Pro | ...]
+
+Usuario: "Tengo un problema"
+Bot: "🆘 ¿Cuál es tu problema?"
+     [Botones: ❌ Error técnico | 💳 Pago | 👤 Cuenta | ❓ Otro]
+
+Usuario: "xyz abc 123"
+Bot: "No entendí. ¿Podrías decirme en qué puedo ayudarte?"
+     [Botones: 📅 Cita | 💰 Precios | 🆘 Soporte | ℹ️ Info]
+
+
+┌─────────────────────────────────────────────────────────────────────────────────────────────┐
+│ CICLO DE VIDA DE UN TRIGGER                                                                 │
+└─────────────────────────────────────────────────────────────────────────────────────────────┘
+
+1. DETECCIÓN
+   "Hola, ¿cómo estás?"
+        ↓
+   Normalizar: "hola, ¿cómo estás?"
+        ↓
+   Buscar en keywords: ["hola", "hi", "buenos días", ...]
+        ↓
+   ✅ MATCH: "hola" ∈ mensaje
+
+2. PRIORIDAD
+   Trigger 1: priority=1  ← Se evalúa primero
+   Trigger 2: priority=2
+   Trigger 3: priority=3
+
+3. EJECUCIÓN
+   ├─ welcomeFlow()
+   ├─ Procesa usuario y mensaje
+   ├─ Retorna respuesta
+   └─ formateada para WhatsApp API
+
+4. RESPUESTA
+   ├─ Tipo: "text" o "buttons"
+   ├─ Mensaje: String
+   └─ Opciones: Array de botones
+
+
+┌─────────────────────────────────────────────────────────────────────────────────────────────┐
+│ TIPOS DE COINCIDENCIA                                                                       │
+└─────────────────────────────────────────────────────────────────────────────────────────────┘
+
+PARTIAL (por defecto)
+  Keyword: "cita"
+  Mensaje: "Quiero agendar una cita"
+  Resultado: ✅ MATCH (contiene "cita")
+
+EXACT
+  Keyword: "cita"
+  Mensaje: "cita"
+  Resultado: ✅ MATCH (coincide exactamente)
+
+STARTSWITH
+  Keyword: "cita"
+  Mensaje: "cita para mañana"
+  Resultado: ✅ MATCH (comienza con "cita")
+
+
+┌─────────────────────────────────────────────────────────────────────────────────────────────┐
+│ ARQUITECTURA DE RESPUESTA                                                                   │
+└─────────────────────────────────────────────────────────────────────────────────────────────┘
+
+async function myFlow(userId, companyId, message) {
+  return {
+    ┌─────────────────────────────────┐
+    │ message: "Tu mensaje aquí"      │ ← Texto a mostrar
+    ├─────────────────────────────────┤
+    │ type: "text" | "buttons"        │ ← Formato de respuesta
+    ├─────────────────────────────────┤
+    │ options: [                      │ ← Botones (opcional)
+    │   {                             │
+    │     text: "Botón 1",            │
+    │     value: "button_1"           │
+    │   },                            │
+    │   ...                           │
+    │ ]                               │
+    └─────────────────────────────────┘
+  };
+}
+```
+
+---
+
+**Este diagrama visual muestra la arquitectura completa del sistema de triggers.**
